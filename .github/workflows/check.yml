@@ -1,0 +1,21 @@
+name: C++ checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build the project and check every exercise
+        run: make -j2 test
+      - name: Check the single-file build
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic main.cpp -o build/single
+          ./build/single --self-test

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+vocab.bpe -text linguist-vendored
+third_party/json.hpp -text linguist-vendored
+unicode_categories.h linguist-generated
+exercises/samples/* linguist-detectable=false

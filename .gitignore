@@ -1,0 +1,37 @@
+# Local checkpoints and downloads
+*.safetensors
+*.pt
+*.pth
+*.part
+
+# GCC and Red Panda C++
+/build/
+*.o
+*.d
+*.exe
+*.obj
+*.dll
+*.gch
+/gpt2
+/main
+/a.out
+/a1
+/a6
+makefile.win
+*.layout
+*.dev.bak
+*.lnk
+
+# Personal editor settings and local test files
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.zip
+*.bak
+_to_delete/
