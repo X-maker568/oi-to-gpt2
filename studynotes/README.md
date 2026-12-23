@@ -4,7 +4,7 @@
 
 I switch between Chinese, English and C++ on the same page. Each photo comes with an English walkthrough. Pick a page below to follow it into the code. Click the photo in the walkthrough to zoom in.
 
-To see how the [inference engine](../inference.h#L84-L116) works, start at [the loop on page 11](gpt2.md#the-loop-in-the-margin). To follow my first calculation, start with **01** and **02**. The network I drew has six weights. After one training step, three of them stay exactly where they were. You can see why just by looking at the lower of the two middle circles.
+To see how the [inference engine](../inference.h#L84-L116) works, start at [the loop on page 11](gpt2.md#the-loop-in-the-margin). Compare the six steps in red with the [body of the C++ loop](../inference.h#L94-L103). To follow my first calculation, start with **01** and **02**. The network I drew has six weights. After one training step, three of them stay exactly where they were. You can see why just by looking at the lower of the two middle circles.
 
 | [01 · Why 0.36?](backprop.md#a-network-with-six-weights) | [02 · Where did 1.012 come from?](backprop.md#updating-the-six-weights) | [03 · Four probabilities](prediction.md#multiplying-four-probabilities) |
 | :---: | :---: | :---: |
