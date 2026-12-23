@@ -13,7 +13,7 @@ struct Matrix{//row by row, so A[i][j] is data[i*columns+j]
 	Matrix(int rows_,int columns_){
 		rows=rows_;
 		columns=columns_;
-		data.assign(rows*columns,0);
+		data.assign(rows*columns,0);//matrix_multiply adds each product with +=
 	}
 	float& operator()(int i,int j){
 		return data[i*columns+j];
