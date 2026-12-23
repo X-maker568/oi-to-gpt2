@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      # Make builds four C++ files. The second check compiles main.cpp alone, like F11.
       - name: Build the project and check every exercise
         run: make -j2 test
       - name: Check the single-file build
