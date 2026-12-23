@@ -50,7 +50,7 @@ inline Matrix attention(const Matrix&X,const attention_weights&W,attention_cache
 		cache.V(position,j)=QKV(0,2*DIMENSION+j);
 	}
 	Matrix Y(1,DIMENSION);
-	vector<float>score(position+1);
+	vector<float>score(position+1);//keys 0..position only, so there is no future score to mask
 	float scale=1.0f/sqrt((float)HEAD_DIMENSION);
 	for(int h=0;h<NUMBER_OF_HEADS;h++){
 		int start=h*HEAD_DIMENSION;
