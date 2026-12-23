@@ -60,7 +60,7 @@ private:
 				if(text.substr(start,n)==suffix[i])return start+n;
 			}
 		}
-		//"Hello world" -> "Hello" + " world" (keep the space)
+		//In the Austen example, " wife" is one token (3656). Keep the space.
 		int i=start;
 		if(text[i]==U' '&&i+1<length&&gpt2_category(text[i+1])!='S')i++;
 		char type=gpt2_category(text[i]);
