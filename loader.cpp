@@ -96,7 +96,7 @@ vector<float>read_tensor(string name,vector<long long>shape){
 	for(int i=0;i<(int)shape.size();i++)count*=shape[i];
 	check(tensor.end-tensor.begin==count*4,"byte count mismatch: "+name);
 	vector<float>result(count);
-	model_file.seekg(8+header_length+tensor.begin);//begin counts from the end of the header
+	model_file.seekg(8+header_length+tensor.begin);//8 bytes for the length, then the JSON header, then the tensor data
 	//safetensors and x86 are both little-endian, so I can read straight into floats
 	model_file.read((char*)result.data(),count*4);
 	check(model_file.gcount()==count*4,"cannot read: "+name);
