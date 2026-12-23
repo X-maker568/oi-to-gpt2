@@ -29,7 +29,7 @@ vector<float> softmax(const vector<float>&x){//subtract the max first so exp won
 	vector<float>probability(length,0);
 	float maximum=x[0];
 	for(int i=1;i<length;i++)maximum=max(maximum,x[i]);
-	if(maximum==-numeric_limits<float>::infinity()){//all masked, just return zeros
+	if(maximum==-numeric_limits<float>::infinity()){//No valid key. Subtracting -inf from itself would give NaN.
 		for(int i=0;i<length;i++)check(x[i]==maximum,"softmax: NaN input");
 		return probability;
 	}
