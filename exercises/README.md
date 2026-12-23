@@ -18,7 +18,7 @@ The [sample](samples/A6.in) has two tokens, each with one number. Their inputs a
 1. Both queries are zero. Every visible attention score is zero.
 2. The first token can see only itself. Its output is `1`.
 3. The second token can see both values. Equal scores mean equal weights. Its output is `(1 + 3) / 2 = 2`.
-4. The squared error is `(1 - 1)^2 + (2 - 3)^2 = 1`.
+4. The squared error is `(1 - 1)^2 + (2 - 3)^2 = 1`. The first three lines of [A6.ans](samples/A6.ans) are the two outputs and this loss.
 
 So the output starts with `1, 2, 1`. The next number is `-6`, the gradient of `WQ`. Why isn't it zero? At the second position, the two scores change at rates 3 and 9 when I change `WQ`. The weight on the second value changes at `(9 - 3) / 4 = 1.5`. The output changes at `(3 - 1) * 1.5 = 3`. Multiply by `2 * (2 - 3)` and I get `-6`.
 
