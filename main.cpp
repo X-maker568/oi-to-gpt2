@@ -70,7 +70,7 @@ bool austen(Generation&g,const string&path,bool full){
 		write("Tokens   First choice   Rank of '"+answer+"'   P('"+answer+"')\n");
 		ostringstream table;
 		table<<fixed<<setprecision(2);
-		for(int k:{4,15,n}){
+		for(int k:{4,15,n}){//start at " in", at " a single man", then at the first word
 			g.start(vector<int>(ids.begin()+n-k,ids.begin()+n));
 			vector<float>score=g.scores();
 			int best=sample(score,true,g.random_engine);
