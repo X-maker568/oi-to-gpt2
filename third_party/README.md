@@ -10,6 +10,8 @@ The [project license](../LICENSE) covers the original code and documentation. Th
 
 I used the opening sentence of Jane Austen's [*Pride and Prejudice*, chapter 1](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) as the [demo input](../examples/austen.txt). The two continuations in the README are GPT-2 output.
 
+The [BPE reader](../tokenizer.h#L38-L52) assigns IDs in file order. Swapping two lines in `vocab.bpe` would change which embedding rows their tokens use.
+
 The GPT-2 small checkpoint is a separate download from [openai-community/gpt2](https://huggingface.co/openai-community/gpt2). The [download script](../tools/get_model.py) uses a [fixed revision](https://huggingface.co/openai-community/gpt2/blob/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors). The weights are excluded from Git.
 
 | File | SHA-256 |
