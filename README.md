@@ -1,12 +1,32 @@
 # oi-to-gpt2
 
-**Jane Austen stopped at *wife*. My program put a comma after it.**
+**I built a C++ program that runs GPT-2 on my CPU.** Give it the beginning of a sentence and it can keep writing, one *token* at a time. A token can be a whole word, part of a word, or just a comma.
 
-I took the [first sentence](examples/austen.txt) of [*Pride and Prejudice*](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm), covered the last word and the full stop, and fed the rest to the **GPT-2 inference engine I wrote in C++**. Here's what it added on my CPU.
+I wanted to understand how GPT works, so I broke it down into [seven coding challenges](exercises/README.md). I solved each one in C++, then put the pieces together to build my first inference engine. Studying one of those pieces led me to [FlowMoE](#what-i-built-next), my follow-up project on splitting the work across several computers.
+
+## Why Jane Austen?
+
+**My AP Literature teacher asked me to write a research paper on *Pride and Prejudice*. I decided to consult Jane Austen.**
+
+It was the summer before my senior year of high school. I'd been teaching myself how language models work for fun. At first I wondered what an AI would make of the novel. Then I thought, *If I gave it everything Austen ever wrote, could I take my questions straight to the author?*
+
+I used Austen's works, one at a time, to *fine-tune* a copy of GPT-2. That meant giving it more practice predicting what came next in her prose. I loaded that version into my engine and typed in one of the questions from my paper.
+
+And it actually answered me. I'd written the [loop](generation.h#L109-L119) that put those words on the screen, but watching the reply come in felt like I'd summoned Jane Austen for office hours, two centuries late.
+
+## Could GPT-2 finish the first sentence?
+
+What could GPT-2 do before my extra training? For the [demo you can run here](#run-gpt-2), I loaded [the original GPT-2 small's weights](https://huggingface.co/openai-community/gpt2). I took the [opening line](examples/austen.txt) of [*Pride and Prejudice*](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) and hid the last word and the full stop.
+
+> It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a \_\_\_\_
+
+Here's what GPT-2 wrote next.
 
 > wife, and that the best of men are not to be found in a state of love, but in a state of want of a wife.
 
-What I like about Austen's joke is that all we know about this man is that he's single and rich, and somehow we already know what he wants. After the comma, GPT-2 takes another 27 tokens to finish the sentence. We're back to *wife*.
+**Jane Austen stopped at *wife*. My program put a comma after it.**
+
+What I like about Austen's joke is that all we know about this man is that he's single and rich, and somehow we already know what he wants. GPT-2 spent another 27 tokens after the comma only to get back to *wife*.
 
 Then I gave it the complete sentence, full stop included.
 
@@ -18,21 +38,19 @@ Apparently one bachelor wasn't enough.
 
 ## How much of the sentence did it need?
 
-I tried the last four tokens before the blank, then the last 15, then all 23. A token here is a piece of text. Even the space before *wife* belongs to it.
+When I gave GPT-2 just *in want of a*, its first guess was *good*. How much more of the line would it need before it guessed *wife*? I tried the last 4 tokens, the last 15 and all 23. The space before *wife* is part of the token.
 
-| Tokens | Top pick | `wife` rank | P(`wife`) |
+| Tokens shown | First guess | Rank of *wife* | Probability of *wife* |
 | ---: | --- | ---: | ---: |
 | 4 | good | 58 | 0.20% |
 | 15 | good | 2 | 6.92% |
 | 23 | wife | 1 | 24.78% |
 
-I usually sample from the top 40. With four tokens, *wife* wouldn't even be on the list. To find it, I [counted every token that scored higher](main.cpp#L73-L82).
+My program usually picks from the 40 most likely tokens. With just four tokens of context, *wife* wouldn't even make the list. To find its rank, I [counted every token that scored higher](main.cpp#L73-L82).
 
 After *wife*, the comma got **29.30%** and the full stop got **18.67%**. Both runs pick the highest score at every step. I can't tell from one opening line whether GPT-2 saw it during training.
 
 ## What I built
-
-I wanted to understand how GPT works, so I broke it down into [seven coding problems](exercises/README.md) like the ones I solve in Olympiad in Informatics (OI) practice. I solved each one myself in C++, then put the pieces together to build my first inference engine.
 
 My [loader](loader.cpp#L120-L144) reads [124,439,808 parameters](docs/checks.md#checks-with-gpt-2-small) from [OpenAI's pretrained GPT-2 small](https://huggingface.co/openai-community/gpt2). I wrote the [matrix multiplication](math_ops.cpp#L1-L13) as three loops. Inference runs offline without a GPU or an ML framework.
 
@@ -62,7 +80,7 @@ GPT-2 small has 1,024 positions. I can't just move cache row 256 to row 0. It st
 
 ## The seven problems I started with
 
-In [A1](exercises/A1.cpp) I could draw every weight on one page. In [A2](exercises/A2.cpp) the first weight in the [sample](exercises/samples/A2.in) starts at `1` and the [answer](exercises/samples/A2.ans) still says `1.000000`. One example contributes `-4` to its gradient and the other contributes `+4`.
+I turned each step into the kind of problem I knew from Olympiad in Informatics (OI) practice, with sample input and an answer I could check. In [A1](exercises/A1.cpp) I could draw every weight on one page. In [A2](exercises/A2.cpp) the first weight in the [sample](exercises/samples/A2.in) starts at `1` and the [answer](exercises/samples/A2.ans) still says `1.000000`. One example contributes `-4` to its gradient and the other contributes `+4`.
 
 [A3](exercises/A3.cpp) predicts the next token from just the last one. Try telling *river bank* from *savings bank* if all you see is *bank*. In [A4](exercises/A4.cpp) I gave the model several tokens. In [A5](exercises/A5.cpp#L75-L78) I rewrote the training loops with matrices.
 
@@ -125,10 +143,12 @@ On the first page I drew six weights. On page 11 I wrote a loop with six steps i
 
 My first test still uses the numbers on page 1. I got `(1 - 0.4)² = 0.36` on paper. When I [ran the diagram through A1](studynotes/backprop.md#run-it), it printed `0.36` and changed the weight I labelled `w5` from `1` to `1.012`.
 
+## What I built next
+
+Studying GPT-2's feed-forward layers, also called MLPs, led me to build **FlowMoE**, a mixture-of-experts (MoE) model with a network flow scheduler. I split part of each layer into smaller networks called experts. When two computers have a copy of the same expert, which one should get the next job? A faster computer might already have six jobs waiting. The slower one might be free.
+
 ---
 
 I wrote the solutions and most of the inference code by hand. I used AI to help design the problems, work through the math, debug, add the longer generation mode and prepare the tests and documentation.
 
 [MIT license](LICENSE) · [Files and sources](third_party/README.md)
-
-Studying GPT-2's MLP got me interested in mixture-of-experts models. I'm working on a network flow scheduler for MoE in my next project, AI Infra.
