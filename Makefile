@@ -21,6 +21,7 @@ build:
 $(PROGRAM): $(OBJECTS)
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
+# Here the linker gets all four objects. F11 on main.cpp includes the other three files instead.
 build/%.o: %.cpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DGPT2_SEPARATE_BUILD -MMD -MP -c $< -o $@
 
