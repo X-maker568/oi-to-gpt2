@@ -218,5 +218,5 @@ inline char gpt2_category(char32_t c){
 		else if(c>ranges[mid].last)left=mid+1;
 		else return ranges[mid].type;
 	}
-	return 'P';
+	return 'P';//P also covers symbols such as the smiley face.
 }
