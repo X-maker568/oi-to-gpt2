@@ -84,6 +84,8 @@ For an independent check, run `python3 tests/check_gpt2.py` after `make` with th
 python3 tests/check_gpt2.py --model model.safetensors --long
 ```
 
+In PowerShell after pressing F11 on `main.cpp`, I use `.\main.exe --demo`. If I built [the project](../gpt2.dev), the command is `.\gpt2.exe --demo`.
+
 The [input file](../examples/austen.txt) contains the opening sentence of [Jane Austen's *Pride and Prejudice*, chapter 1](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). The prompt reader drops the file's last newline. The demo tokenizes the sentence once before taking suffixes. In the four-token run, ` in` starts with a space and has ID 287. Typing `in` without that space would give a different experiment.
 
 The last two IDs are `3656` and `13`. I remove both, take the last 4, 15 or 23 IDs and start each run at position 0. Every run starts with an empty cache. For the [rank](../main.cpp#L73-L82) I count how many logits are strictly higher than the score for `3656` and add one. The percentages use softmax over all 50,257 scores before any temperature or top-k adjustment.
