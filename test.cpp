@@ -65,7 +65,7 @@ void test_tokenizer(const string&path){
 void test_window(){
 	TokenWindow w;
 	vector<int>ids(CONTEXT_LENGTH+1);
-	iota(ids.begin(),ids.end(),0);
+	iota(ids.begin(),ids.end(),0);//skip 0, then drop 1..256 when the next token arrives
 	check(w.start(ids)==1&&w.ids.front()==1&&w.ids.back()==1024,"wrong prompt suffix");
 	check(w.append(1025),"expected a full window");
 	check(w.ids.size()==769&&w.ids.front()==257&&w.ids.back()==1025,"wrong window after shifting");
