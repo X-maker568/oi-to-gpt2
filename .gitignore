@@ -4,7 +4,7 @@
 *.pth
 *.part
 
-# GCC and Red Panda C++
+# Red Panda builds main.exe for one file and gpt2.exe for the project.
 /build/
 *.o
 *.d
