@@ -35,6 +35,7 @@ def main():
         part = Path(tmp) / "model.safetensors.part"
         with urlopen(URL, timeout=90) as response, part.open("wb") as out:
             shutil.copyfileobj(response, out, length=1024 * 1024)
+        # Only give the file its final name after the checksum matches.
         verify(part)
         if dest.exists():
             raise FileExistsError("model.safetensors already exists. Keeping that file.")
