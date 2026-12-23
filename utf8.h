@@ -16,7 +16,7 @@ inline int read(const string&text,size_t i,char32_t&c){
 	for(int j=1;j<n;j++){
 		if(i+j>=text.size())return 0;
 		unsigned char byte=text[i+j];
-		if((byte&0xc0)!=0x80)return -1;
+		if((byte&0xc0)!=0x80)return -1;//each continuation byte starts with 10 in binary
 		c=(c<<6)|(byte&63);
 	}
 	//Reject overlong encodings, surrogates and values past U+10FFFF.
