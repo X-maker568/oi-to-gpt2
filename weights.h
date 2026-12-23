@@ -23,7 +23,7 @@ struct block_weights{
 	mlp_weights mlp;
 };
 //declare the weights here with extern, define them once in loader.cpp
-extern Matrix token_embedding;//50257 x 768
+extern Matrix token_embedding;//50257 x 768, also used to score the next token in logits()
 extern Matrix position_embedding;//1024 x 768
 extern block_weights layers[NUMBER_OF_LAYERS];
 extern layer_normalization_weights final_ln;
