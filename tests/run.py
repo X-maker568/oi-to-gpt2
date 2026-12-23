@@ -92,7 +92,7 @@ def check_a6():
 def check_positions():
     data = (SAMPLES / "A7.in").read_text().split()
     c, d, heads, _, length = map(int, data[:5])
-    start = 6 + c * d
+    start = 6 + c * d  # Skip the six header values and the token embeddings.
     data[start:start+length*d] = ["0"] * (length*d)
     numbers = run("A7", data=" ".join(data)).split()
     for h in range(heads):
