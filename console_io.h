@@ -87,7 +87,7 @@ inline bool read_line(string&line){
 }
 
 struct Stream{//one UTF-8 character can take several tokens. Wait for all its bytes.
-	string pending;
+	string pending;//save an incomplete character across calls, including /more
 	void append(const string&bytes){
 		pending+=bytes;
 		string result;
