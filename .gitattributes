@@ -1,4 +1,5 @@
 * text=auto eol=lf
+# Keep the upstream hashes stable even on a Windows checkout.
 vocab.bpe -text linguist-vendored
 third_party/json.hpp -text linguist-vendored
 unicode_categories.h linguist-generated
