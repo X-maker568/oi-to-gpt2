@@ -14,7 +14,7 @@ Then I gave it the complete sentence, full stop included.
 
 Apparently one bachelor wasn't enough.
 
-[Run both versions](#run-gpt-2) · [The experiment](main.cpp#L48-L102) · [The inference code](inference.h#L84-L116) · [My handwritten notes](#my-notebook)
+[Run GPT-2](#run-gpt-2) · [Replay both passages](examples/README.md) · [How I scored the words](main.cpp#L73-L82) · [Inside the model](inference.h#L84-L116) · [My handwritten notes](#my-notebook)
 
 ## How much of the sentence did it need?
 
