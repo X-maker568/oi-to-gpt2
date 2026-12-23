@@ -49,7 +49,7 @@ struct TokenWindow{
 	}
 	bool append(int id){
 		bool full=ids.size()==CONTEXT_LENGTH;
-		if(full)ids.erase(ids.begin(),ids.begin()+CONTEXT_LENGTH/4);
+		if(full)ids.erase(ids.begin(),ids.begin()+CONTEXT_LENGTH/4);//drop 256, keep 768, then append
 		ids.push_back(id);
 		return full;
 	}
